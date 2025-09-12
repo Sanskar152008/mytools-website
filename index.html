@@ -2,20 +2,23 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>QR Generator</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <title>BMI Calculator</title>
 </head>
 <body>
-  <h2>QR Generator</h2>
-  <input type="text" id="text" placeholder="Enter text">
-  <button onclick="makeQR()">Generate</button>
-  <br><br>
-  <canvas id="qr"></canvas>
+  <h2>BMI Calculator</h2>
+  <input type="number" id="weight" placeholder="Weight (kg)">
+  <input type="number" id="height" placeholder="Height (cm)">
+  <button onclick="calcBMI()">Calculate</button>
+  <p id="result"></p>
 
   <script>
-    let qr = new QRious({element: document.getElementById('qr'), size:200});
-    function makeQR(){
-      qr.value = document.getElementById('text').value;
+    function calcBMI(){
+      let w = document.getElementById('weight').value;
+      let h = document.getElementById('height').value/100;
+      if(w>0 && h>0){
+        let bmi = (w/(h*h)).toFixed(2);
+        document.getElementById('result').innerText = "Your BMI is " + bmi;
+      }
     }
   </script>
 </body>
